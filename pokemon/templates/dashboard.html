@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Pokemon CTF{% endblock %}
+
+{% block content %}
+<div class="bg-white p-4 rounded shadow-sm border mb-4">
+    <h5 class="fw-bold mb-1">Here are the details of the pokemon in this region.</h5>
+</div>
+
+<div class="row g-4">
+    {% for card in cards %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100 border-0 border-top border-danger border-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="card-title fw-bold mb-0">{{ card.name }}</h5>
+                    <span class="badge bg-secondary">{{ card.type }}</span>
+                </div>
+
+                <div class="row mb-3 text-center g-2">
+                    <div class="col-6">
+                        <div class="p-2 bg-light rounded border">
+                            <small class="text-muted d-block fw-semibold" style="font-size: 0.75rem;">ATTACK</small>
+                            <strong>{{ card.attack }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 bg-light rounded border">
+                            <small class="text-muted d-block fw-semibold" style="font-size: 0.75rem;">WIN RATIO</small>
+                            <strong>{{ card.ratio }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-light p-3 rounded text-secondary fst-italic border" style="font-size: 0.9rem;">
+                    "{{ card.description }}"
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-secondary border-0 shadow-sm" role="alert">
+            No databanks found.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if user_cards %}
+<div class="mt-5 mb-3 border-bottom border-primary pb-2">
+    <h3 class="fw-bold text-primary mb-0">User Cards</h3>
+    <p class="text-muted small">Cards imported by you.</p>
+</div>
+
+<div class="row g-4">
+    {% for card in user_cards %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100 border-0 border-top border-primary border-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="card-title fw-bold mb-0 text-primary">{{ card.name }}</h5>
+                    <span class="badge bg-primary">{{ card.type }}</span>
+                </div>
+
+                <div class="row mb-3 text-center g-2">
+                    <div class="col-6">
+                        <div class="p-2 bg-light rounded border">
+                            <small class="text-muted d-block fw-semibold" style="font-size: 0.75rem;">ATTACK</small>
+                            <strong class="text-primary">{{ card.attack }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 bg-light rounded border">
+                            <small class="text-muted d-block fw-semibold" style="font-size: 0.75rem;">WIN RATIO</small>
+                            <strong class="text-primary">{{ card.ratio }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-light p-3 rounded text-secondary fst-italic border" style="font-size: 0.9rem;">
+                    "{{ card.description }}"
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

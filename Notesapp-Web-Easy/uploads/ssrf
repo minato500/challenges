@@ -1,0 +1,5 @@
+Server-Side Request Forgery (SSRF) is a vulnerability that allows an attacker to trick a server into making requests to unintended locations often internal systems that are not accessible from the outside
+
+In simple terms:
+
+The attacker makes the server send a request instead of sending it directly themselves

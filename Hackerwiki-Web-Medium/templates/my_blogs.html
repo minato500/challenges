@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}My Blogs - HackerWiki{% endblock %}
+
+{% block content %}
+<div class="hero-banner"
+    style="padding: 2rem; margin-bottom: 2rem; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1 style="margin-bottom: 0.5rem;">
+            My Blogs
+        </h1>
+        <p style="color: var(--text-muted);">
+            Manage your posts
+        </p>
+    </div>
+</div>
+
+{% if blogs %}
+<div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    {% for blog in blogs %}
+    <div class="card">
+        <div class="blog-content">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <h3 style="font-size: 1.5rem; flex: 1;">
+                    <a href="{{ url_for('view_blog', blog_id=blog['id']) }}">
+                        {{ blog['title'] }}
+                    </a>
+                </h3>
+                <span class="badge badge-writer">My Post</span>
+            </div>
+
+            <div
+                style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.8rem;">
+                <span>📅 {{ blog['created_at'].split('.')[0] }}</span>
+                <span>ID: {{ blog['id'] }}</span>
+            </div>
+
+            <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem;">
+                {{ blog['content'][:200] }}{% if blog['content']|length > 200 %}...{% endif %}
+            </p>
+
+            <div style="display: flex; gap: 1rem;">
+                <a href="{{ url_for('view_blog', blog_id=blog['id']) }}" class="btn btn-secondary"
+                    style="width: auto; padding-left: 2rem; padding-right: 2rem;">
+                    Read More
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 4rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;">📂</div>
+    <h3 style="color: var(--text-muted); margin-bottom: 1rem;">No posts found</h3>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+        You haven't written any blog posts yet.
+    </p>
+</div>
+{% endif %}
+
+<div class="card" style="margin-top: 3rem; border-left: 4px solid var(--accent-primary);">
+    <div style="padding: 1.5rem;">
+        <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>📊</span> Author Statistics
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div>
+                <div style="font-size: 2rem; color: var(--accent-primary); font-weight: bold;">{{ blogs|length }}</div>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">Posts Created</div>
+            </div>
+            <div>
+                <div style="font-size: 2rem; color: var(--accent-primary); font-weight: bold;">Writer</div>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">Role</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

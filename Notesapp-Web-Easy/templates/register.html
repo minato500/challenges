@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card bg-black border-secondary shadow-sm border-opacity-50">
+            <div class="card-header bg-transparent border-secondary border-opacity-25 py-3 text-center">
+                <h2 class="h4 mb-0 text-info fw-bold text-uppercase tracking-wider">New Registration</h2>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-secondary small text-uppercase fw-bold">Username</label>
+                        <input type="text" name="username" id="username" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="Choose a username (min. 3 characters)" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-secondary small text-uppercase fw-bold">Password</label>
+                        <input type="password" name="password" id="password" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="Min. 8 characters with 1 uppercase" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="confirm_password" class="form-label text-secondary small text-uppercase fw-bold">Confirm Password</label>
+                        <input type="password" name="confirm_password" id="confirm_password" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="Re-enter your password" required>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary fw-bold py-2">Register</button>
+                    </div>
+                </form>
+                <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                    <span class="text-secondary small">Already have credentials?</span> <a href="{{ url_for('login') }}" class="link-info text-decoration-none small fw-bold ms-1">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

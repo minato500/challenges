@@ -1,0 +1,1 @@
+Server-Side Template Injection (SSTI) is a web security vulnerability that occurs when an attacker is able to use native template syntax to inject a malicious payload into a template, which is then executed on the server.

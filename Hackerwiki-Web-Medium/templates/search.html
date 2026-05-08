@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - HackerWiki{% endblock %}
+
+{% block content %}
+<div class="hero-banner" style="padding: 2rem; margin-bottom: 2rem; text-align: left;">
+    <h1 style="margin-bottom: 0.5rem; font-size: 2rem;">
+        🔍 Search Results
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem;">
+        Query: <span style="color: var(--accent-primary);">"{{ query }}"</span>
+    </p>
+</div>
+
+{% if error %}
+<div class="card mb-3" style="border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.1);">
+    <div style="padding: 1rem 1.5rem;">
+        <p style="color: #ef4444; font-weight: 600; margin: 0;">
+            🚫 {{ error }}
+        </p>
+    </div>
+</div>
+{% endif %}
+
+{% if blogs %}
+<div class="card mb-3" style="border-left: 4px solid var(--accent-success); background: #f8fff9;">
+    <div style="padding: 1rem 1.5rem;">
+        <p style="color: var(--accent-success); font-weight: 600; margin: 0;">
+            ✓ Posts Found: {{ blogs|length }} matching result(s)
+        </p>
+    </div>
+</div>
+
+<div class="grid">
+    {% for blog in blogs %}
+    <div class="card">
+        <div class="blog-content">
+            <div style="margin-bottom: 1rem;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">
+                    <a href="{{ url_for('view_blog', blog_id=blog['id']) }}">
+                        {{ blog['title'] }}
+                    </a>
+                </h3>
+            </div>
+            <div
+                style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; color: var(--text-muted); font-size: 0.9rem;">
+                <span>👤 {{ blog['username'] }}</span>
+                <span>📅 {{ blog['created_at'].split('.')[0] }}</span>
+            </div>
+            <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem;">
+                {{ blog['content'][:300] }}{% if blog['content']|length > 300 %}...{% endif %}
+            </p>
+            <a href="{{ url_for('view_blog', blog_id=blog['id']) }}" class="btn btn-secondary">
+                Read Post
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card text-center" style="padding: 4rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;">🚫</div>
+    <h3 style="color: var(--text-muted); margin-bottom: 1rem;">No Posts Found</h3>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+        No blog posts matched your query: "<strong>{{ query }}</strong>"
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

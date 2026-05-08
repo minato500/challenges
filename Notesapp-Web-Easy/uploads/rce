@@ -1,0 +1,5 @@
+Remote Code Execution (RCE) is a critical security vulnerability that allows an attacker to execute arbitrary code on a remote server or system
+
+In simple words:
+
+If a system has an RCE vulnerability, an attacker can run their own commands on that system as if they were logged into it

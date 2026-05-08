@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Authentications - Pokemon CTF{% endblock %}
+
+{% block content %}
+<div class="row g-4 justify-content-center align-items-center mt-4">
+    <div class="col-12 text-center mb-4">
+        <h1 class="display-5 fw-bold text-dark"><i class="bi bi-hdd-network text-danger me-2"></i>Trainer Terminal</h1>
+        <p class="lead text-muted mt-2">Authenticate to access the official Pokémon databanks.</p>
+    </div>
+
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0 rounded-4 h-100 overflow-hidden">
+            <div class="bg-primary bg-gradient p-4 text-white text-center">
+                <i class="bi bi-laptop" style="font-size: 3rem;"></i>
+                <h4 class="card-title fw-bold mt-2 mb-0">Login</h4>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form action="/login" method="POST">
+                    <div class="mb-4">
+                        <label class="form-label text-secondary fw-bold small text-uppercase"
+                            style="letter-spacing: 0.5px;">Username</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-person text-muted"></i></span>
+                            <input type="text" name="name" class="form-control border-start-0 bg-light fs-5 py-2"
+                                required placeholder="AshKetchum">
+                        </div>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label text-secondary fw-bold small text-uppercase"
+                            style="letter-spacing: 0.5px;">Password</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-key text-muted"></i></span>
+                            <input type="password" name="password"
+                                class="form-control border-start-0 bg-light fs-5 py-2" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="btn btn-primary btn-lg w-100 fw-bold shadow-sm py-2 fs-5">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0 rounded-4 h-100 overflow-hidden">
+            <div class="bg-success bg-gradient p-4 text-white text-center">
+                <i class="bi bi-person-plus" style="font-size: 3rem;"></i>
+                <h4 class="card-title fw-bold mt-2 mb-0">New Trainer</h4>
+            </div>
+            <div class="card-body p-4 bg-white d-flex flex-column justify-content-center">
+                <p class="text-secondary mb-4 text-center">
+                    Enter your desired username below. The password will be auto generated one time for the username.
+                </p>
+                <form action="/register" method="POST">
+                    <div class="mb-5">
+                        <label class="form-label text-secondary fw-bold small text-uppercase"
+                            style="letter-spacing: 0.5px;">Username</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-asterisk text-muted"></i></span>
+                            <input type="text" name="name" class="form-control border-start-0 bg-light fs-5 py-2"
+                                required placeholder="Enter desired name">
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="btn btn-success btn-lg w-100 fw-bold shadow-sm py-2 fs-5">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

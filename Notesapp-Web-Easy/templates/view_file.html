@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}View File{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-info pb-3">
+    <h1 class="h2 text-info">File Viewer</h1>
+    <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+        </svg>  Back to Dashboard
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-black border-secondary border-opacity-50">
+            <div class="card-header bg-transparent border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <span class="text-secondary small fw-bold">Title: <span class="text-info">{{ filename }}</span></span>
+            </div>
+            <div class="card-body p-0">
+                <pre class="m-0 p-4 text-white bg-dark border-0 rounded-0" style="white-space: pre-wrap; word-break: break-all; min-height: 400px; font-family: 'Share Tech Mono', 'Courier New', monospace;">{{ content }}</pre>
+            </div>
+            <div class="card-footer bg-transparent border-secondary border-opacity-25 py-2">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

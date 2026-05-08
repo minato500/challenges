@@ -1,0 +1,5 @@
+Cross-Site Request Forgery (CSRF) is a web security vulnerability that tricks a logged-in user’s browser into sending an unwanted request to a web application without the user’s consent
+
+In simple terms:
+
+If you're logged into a website, an attacker can trick your browser into performing actions on that site as you

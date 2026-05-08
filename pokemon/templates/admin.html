@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - Pokemon CTF{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-danger">
+    <h2 class="text-danger fw-bold mb-0">Administrator Terminal</h2>
+    <a href="/dashboard" class="btn btn-outline-secondary btn-sm fw-bold">&larr; Return to Dashboard</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold mb-3">Upload XML Data</h4>
+                <p class="text-muted mb-4 pb-2" style="font-size: 0.9rem;">
+                    Upload new Pokémon entries into the database via XML. This system is depreciated but maintained for
+                    backward compatibility.
+                </p>
+
+                <form action="/admin" method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <input class="form-control bg-light" type="file" name="xml_file" accept=".xml" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 fw-bold">Process XML Import</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold text-success mb-3">Upload CSV Data</h4>
+                <p class="text-muted mb-4 pb-2" style="font-size: 0.9rem;">
+                    Upload bulk Pokémon entries via CSV. This is the new, completely secured parser designed to prevent
+                    all injection attacks.
+                </p>
+
+                <form action="/admin/csv" method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <input class="form-control bg-light" type="file" name="csv_file" accept=".csv" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold">Process Secure CSV Import</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-12">
+        <div class="card border-0 shadow-sm bg-dark text-white rounded-3">
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold text-warning mb-4">Required Syntax Structures</h4>
+
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-md-6 d-flex flex-column">
+                        <h6 class="text-danger fw-bold mb-3"><i class="bi bi-filetype-xml me-2"></i>XML Format</h6>
+                        <div
+                            class="bg-black p-3 rounded border border-secondary border-opacity-50 flex-grow-1 overflow-auto">
+                            <pre class="text-success mb-0" style="font-size: 0.85rem;"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;pokemon&gt;
+  &lt;name&gt;Mewtwo&lt;/name&gt;
+  &lt;type&gt;Psychic&lt;/type&gt;
+  &lt;attack&gt;110&lt;/attack&gt;
+  &lt;description&gt;Created from Mew.&lt;/description&gt;
+  &lt;ratio&gt;0.95&lt;/ratio&gt;
+&lt;/pokemon&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex flex-column">
+                        <h6 class="text-success fw-bold mb-3"><i class="bi bi-filetype-csv me-2"></i>CSV Format</h6>
+                        <div
+                            class="bg-black p-3 rounded border border-secondary border-opacity-50 flex-grow-1 overflow-auto">
+                            <pre class="text-info mb-0" style="font-size: 0.85rem;"><code>name,type,attack,description,ratio
+Mewtwo,Psychic,110,Created from Mew,0.95
+Lugia,Psychic/Flying,90,Diving Pokemon,0.88</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

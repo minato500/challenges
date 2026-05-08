@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ blog['title'] }} - HackerWiki{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; padding: 0;">
+    <div class="card">
+        {% if blog['image_url'] %}
+        <div class="blog-image" style="height: 400px;">
+            <img src="{{ url_for('static', filename=blog['image_url']) }}" alt="{{ blog['title'] }}">
+        </div>
+        {% else %}
+        <div class="blog-image" style="height: 300px;">
+            <div class="blog-image-placeholder">
+                <div class="blog-image-icon">🛡️</div>
+                <div class="blog-image-text">CLASSIFIED MATERIAL</div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="blog-content" style="padding: 2.5rem;">
+            <div style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                    <div>
+                        <div class="blog-meta" style="margin-bottom: 0.5rem;">
+                            <span class="badge badge-reader">Post #{{ blog['id'] }}</span>
+                            <span>{{ blog['created_at'].split('.')[0] }}</span>
+                        </div>
+                        <h1
+                            style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--text-main); line-height: 1.2;">
+                            {{ blog['title'] }}
+                        </h1>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Home</a>
+                    </div>
+                </div>
+
+                <div
+                    style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">
+                    <span style="font-weight: 600; color: var(--text-light);">By</span>
+                    <span style="color: var(--text-main);">{{ blog['username'] }}</span>
+                </div>
+            </div>
+
+            <div
+                style="font-size: 1.15rem; line-height: 1.8; color: var(--text-main); white-space: pre-wrap; font-family: var(--font-main);">
+                {{ blog['content'] }}
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center" style="margin-top: 3rem;">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

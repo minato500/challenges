@@ -1,0 +1,5 @@
+XML External Entity (XXE) is a security vulnerability that occurs when an application parses XML input without properly disabling external entity processing
+
+In simple terms:
+
+If a server reads XML data and allows external entities, an attacker can make the server read local files, access internal systems, or perform network requests

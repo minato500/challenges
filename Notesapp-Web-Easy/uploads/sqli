@@ -1,0 +1,5 @@
+SQL Injection (SQLi) is a web security vulnerability that allows an attacker to manipulate database queries by injecting malicious SQL code into user input fields
+
+In simple terms:
+
+If a website directly uses user input in a database query without proper validation, an attacker can modify the query and access or control the database

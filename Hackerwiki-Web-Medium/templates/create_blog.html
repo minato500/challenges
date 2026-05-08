@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Create Post - HackerWiki{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 0 auto;">
+    <div class="card" style="padding: 2rem;">
+        <div class="text-center mb-3">
+            <h1 style="color: var(--text-main); margin-bottom: 0.5rem;">
+                Create New Post
+            </h1>
+            <p style="color: var(--text-muted);">
+                Share your knowledge with the community
+            </p>
+        </div>
+
+        <form method="POST" action="{{ url_for('create_blog') }}">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" placeholder="Enter post title" required maxlength="200"
+                    style="font-size: 1.1rem;">
+            </div>
+
+            <div class="form-group">
+                <label for="content">Content</label>
+                <textarea id="content" name="content" placeholder="Write your blog post here..." required
+                    style="min-height: 400px; font-family: var(--font-main);"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 2;">
+                    Publish Post
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary" style="flex: 1;">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

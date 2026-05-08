@@ -1,0 +1,7 @@
+NoSQL Injection (NoSQLi) is a security vulnerability that allows attackers to manipulate queries made to NoSQL databases (like MongoDB) by injecting malicious input
+
+It is similar to SQL Injection but targets NoSQL databases instead of traditional SQL databases
+
+In simple terms:
+
+If a web app directly uses user input inside a NoSQL query without validation, an attacker may bypass authentication or access unauthorized data

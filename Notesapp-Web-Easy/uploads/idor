@@ -1,0 +1,5 @@
+IDOR (Insecure Direct Object Reference) is a web security vulnerability that occurs when an application exposes internal object references (like IDs, filenames, or database keys) and fails to properly check whether the user is authorized to access them
+
+In simple terms:
+
+If you change a number in the URL and can see someone else’s data that’s likely IDOR
